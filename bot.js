@@ -98,10 +98,8 @@ const commands = [
         .addStringOption(o => o.setName('cheie').setDescription('Cheia de resetat').setRequired(true)),
 
     new SlashCommandBuilder()
-        .setName('update')
-        .setDescription('[ADMIN] Anunta o versiune noua')
-        .addStringOption(o => o.setName('versiune').setDescription('Ex: v2.6.0').setRequired(true))
-        .addStringOption(o => o.setName('noutati').setDescription('Ce e nou in aceasta versiune').setRequired(true)),
+        .setName('forceupdate')
+        .setDescription('[ADMIN] Forteaza postarea unui anunt de update'),
 ].map(c => c.toJSON());
 
 // Înregistrare comenzi
@@ -997,7 +995,43 @@ client.on('interactionCreate', async interaction => {
         }
     }
 
-    // ── /panel (ADMIN) ──
+    // ── /forceupdate (ADMIN) ──
+    if (commandName === 'forceupdate') {
+        if (!interaction.member.permissions.has(PermissionFlagsBits.Administrator)) {
+            return interaction.editReply({ content: '❌ Doar adminii pot folosi această comandă.' });
+        }
+        try {
+            const { data } = await axios.get(`${API_URL}/api/version`);
+            const ver = data.version || '2.6.0';
+            _lastKnownVersion = null; // reset ca sa forteze postarea
+            const ch = await client.channels.fetch(CH_UPDATES).catch(() => null);
+            if (!ch) return interaction.editReply({ content: '❌ Canal update negăsit.' });
+            const embed = new EmbedBuilder()
+                .setColor(0x00aaff)
+                .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+                .setTitle(`🚀 KRSoptim ${ver} este disponibil!`)
+                .setDescription(
+                    '```\n⬇️ VERSIUNE NOUA DISPONIBILA — UPDATEAZA ACUM!\n```\n' +
+                    `**Noutati:**\n${data.changelog || 'Versiune noua disponibila.'}`
+                )
+                .addFields(
+                    { name: '📦 Versiune', value: `\`${ver}\``, inline: true },
+                    { name: '⬇️ Download', value: '[Descarca acum](https://krsoptim-api.onrender.com/download)', inline: true },
+                )
+                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setFooter({ text: 'KRSoptim · Apasa butonul dupa ce ai instalat!' })
+                .setTimestamp();
+            const row = new ActionRowBuilder().addComponents(
+                new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+                new ButtonBuilder().setCustomId(`installed_${ver}`).setLabel('✅ Am instalat!').setStyle(ButtonStyle.Success),
+            );
+            await ch.send({ content: '@everyone', embeds: [embed], components: [row] });
+            _lastKnownVersion = ver;
+            return interaction.editReply({ content: `✅ Anunț update v${ver} postat în #update-uri!` });
+        } catch(e) {
+            return interaction.editReply({ content: `❌ Eroare: ${e.message}` });
+        }
+    }
     if (commandName === 'panel') {
         if (!interaction.member.permissions.has(PermissionFlagsBits.Administrator)) {
             return interaction.editReply({ content: '❌ Doar adminii pot folosi această comandă.' });
