@@ -123,66 +123,101 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_WELCOME, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
+            .setAuthor({ name: 'KRSoptim Performance Suite', iconURL: 'https://krsoptim.rf.gd/logo.png' })
             .setTitle('👋 Bun venit pe serverul KRSoptim!')
             .setDescription(
+                '```\n⚡ FPS MAXIM · INPUT LAG ZERO · WINDOWS OPTIMIZAT\n```\n' +
                 '**KRSoptim** este cel mai avansat tool de optimizare Windows pentru gaming din România.\n\n' +
-                '> 🎮 Crește FPS-ul în CS2, Valorant, GTA V și multe altele\n' +
-                '> ⚡ 50+ optimizări aplicate într-un singur click\n' +
-                '> 🔒 Licență permanentă legată de hardware-ul tău\n\n' +
-                '**Navigează pe server:**\n' +
-                '📋 <#' + CH_INFO + '> — Informații despre KRSoptim\n' +
-                '📦 <#' + CH_PACKS + '> — Pachete și prețuri\n' +
-                '⬇ <#' + CH_DOWNLOAD + '> — Descarcă aplicația\n' +
-                '📖 <#' + CH_GHID + '> — Ghid de activare\n' +
-                '🎫 <#' + TICKET_CHANNEL + '> — Cumpără sau contactează support\n\n' +
-                '*Folosește comenzile slash `/verify`, `/mykey`, `/stats`*'
+                '🎮 **CS2 · Valorant · GTA V · FiveM** și 220+ jocuri\n' +
+                '⚡ **50+ optimizări** aplicate într-un singur click\n' +
+                '🔒 **Licență permanentă** legată de hardware-ul tău\n' +
+                '✅ **100% Safe** — nu interferăm cu anti-cheat\n\n' +
+                '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
+                '📋 <#' + CH_INFO + '> · 📦 <#' + CH_PACKS + '> · ⬇️ <#' + CH_DOWNLOAD + '> · 🎫 <#' + TICKET_CHANNEL + '>'
             )
             .setImage('https://krsoptim.rf.gd/logo.png')
-            .setFooter({ text: 'KRSoptim Performance Suite · v2.5.0' })
-            .setTimestamp()]
+            .setFooter({ text: 'KRSoptim Performance Suite · v2.5.0 · krsoptim.rf.gd' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('⬇️ Download Gratuit').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('🎫 Cumpără Pachet').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
+        )]
     });
 
     // ── INFO ──
     await sendIfEmpty(CH_INFO, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setTitle('ℹ️ Despre KRSoptim')
-            .setDescription('**KRSoptim** este o suită completă de optimizări Windows pentru gaming.')
+            .setAuthor({ name: 'KRSoptim — Informații', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle('ℹ️ Ce este KRSoptim?')
+            .setDescription(
+                '```\n⚡ PERFORMANCE SUITE · GAMING EDITION · v2.5.0\n```\n' +
+                'KRSoptim aplică **50+ tweaks** testate în registry, kernel și drivere pentru performanță maximă în orice joc.\n'
+            )
             .addFields(
-                { name: '🎯 Ce face?', value: 'Aplică 50+ tweaks testate în registry, kernel și drivere pentru FPS maxim și input lag zero.', inline: false },
-                { name: '🔒 Siguranță', value: '100% safe — nu atingem fișierele jocurilor și nu interferăm cu anti-cheat.', inline: false },
-                { name: '♾️ Licență', value: 'Permanentă, legată de hardware-ul tău (HWID). Supraviețuiește reinstalării Windows.', inline: false },
-                { name: '🎮 Jocuri compatibile', value: 'CS2 · Valorant · GTA V · Fortnite · Apex · FiveM · și 220+ altele', inline: false },
-                { name: '📊 Statistici', value: '500+ utilizatori · Rating 4.9★ · 50+ optimizări', inline: false },
+                { name: '🎯 Ce face?', value: '```GPU Priority 8 · HAGS ON · Core Parking OFF\nPower Throttling OFF · Game Booster Live\nFiveM Cache · Timer Resolution 0.5ms```', inline: false },
+                { name: '🛡️ Siguranță', value: '✅ 100% safe\n✅ Fără ban anti-cheat\n✅ Reversibil cu un click', inline: true },
+                { name: '♾️ Licență', value: '✅ Permanentă HWID\n✅ Supraviețuiește reinstalării\n✅ O singură plată', inline: true },
+                { name: '🎮 Compatibil', value: '✅ CS2 · Valorant · GTA V\n✅ FiveM · Fortnite · Apex\n✅ 220+ jocuri total', inline: true },
+                { name: '📊 Comunitate', value: '**500+** utilizatori activi · Rating **4.9★** · **50+** optimizări testate', inline: false },
             )
             .setThumbnail('https://krsoptim.rf.gd/logo.png')
-            .setFooter({ text: 'KRSoptim · Făcut cu ❤️ pentru gameri din România' })]
+            .setFooter({ text: 'KRSoptim · Făcut cu ❤️ pentru gameri din România' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('🌐 Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/4n3AafX5XX'),
+        )]
     });
 
     // ── DOWNLOAD ──
     await sendIfEmpty(CH_DOWNLOAD, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setTitle('⬇️ Download KRSoptim')
-            .setDescription('Descarcă gratuit și testează. Pachetele premium se activează după cumpărare.')
-            .addFields(
-                { name: '🔗 Link download', value: '[krsoptim-api.onrender.com/download](https://krsoptim-api.onrender.com/download)', inline: false },
-                { name: '🌐 Site oficial', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: false },
-                { name: '⚙️ Cerințe', value: 'Windows 10 / 11 · 64-bit · Administrator', inline: false },
-                { name: '📦 Versiune', value: 'v2.5.0', inline: true },
-                { name: '✅ Viruși', value: 'Fără malware', inline: true },
+            .setAuthor({ name: 'KRSoptim — Download', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle('⬇️ Descarcă KRSoptim Gratuit')
+            .setDescription(
+                '```\n🪟 Windows 10/11  ·  ⚙️ 64-bit  ·  🛡️ Admin Required\n```\n' +
+                'Descarcă gratuit și testează. Pachetele premium se activează după cumpărare.\n\n' +
+                '**📦 Versiune:** `v2.5.0`\n' +
+                '**✅ Status:** Fără viruși · Fără malware\n' +
+                '**🔗 Link:** [krsoptim-api.onrender.com/download](https://krsoptim-api.onrender.com/download)'
             )
-            .setFooter({ text: 'KRSoptim · Download gratuit' })]
+            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setFooter({ text: 'KRSoptim · Download gratuit · Un singur EXE, fără dependențe' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('⬇️ Download Acum').setStyle(ButtonStyle.Success).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('📖 Ghid Activare').setStyle(ButtonStyle.Secondary).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('🎫 Cumpără Pachet').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
+        )]
     });
 
     // ── GHID APLICATIE ──
     await sendIfEmpty(CH_GHID, {
         embeds: [new EmbedBuilder()
             .setColor(0x00cc88)
-            .setTitle('📖 Ghid de activare KRSoptim')
-            .setDescription('Urmează acești pași pentru a activa pachetul tău.')
+            .setAuthor({ name: 'KRSoptim — Ghid Activare', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle('📖 Cum activezi KRSoptim?')
+            .setDescription('```\n3 pași simpli · Sub 2 minute · Fără cunoștințe tehnice\n```')
             .addFields(
-                { name: '01 · Descarcă', value: 'Descarcă KRSoptim din <#' + CH_DOWNLOAD + '>.', inline: false },
+                { name: '**01 · Descarcă**', value: '> Descarcă KRSoptim din <#' + CH_DOWNLOAD + '>\n> Un singur EXE, fără instalare Python', inline: false },
+                { name: '**02 · Rulează ca Admin**', value: '> Click dreapta pe `KRSoptim.exe`\n> Selectează **Executați ca administrator**', inline: false },
+                { name: '**03 · Introdu cheia**', value: '> Introdu cheia primită pe email sau de la admin\n> Apasă butonul pachetului tău', inline: false },
+                { name: '**04 · Aplică & Restart**', value: '> Apasă **Apply** → Așteaptă ~30 secunde\n> Dă restart la PC și simți diferența! 🚀', inline: false },
+                { name: '⚠️ Probleme?', value: '> Deschide un ticket în <#' + TICKET_CHANNEL + '>\n> Răspundem în maxim 30 minute', inline: false },
+            )
+            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setFooter({ text: 'KRSoptim · Suport disponibil 24/7' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Success).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('🎫 Cumpără Cheie').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
+            new ButtonBuilder().setLabel('🛠️ Support').setStyle(ButtonStyle.Secondary).setCustomId('ticket_support'),
+        )]
+    });
                 { name: '02 · Rulează ca Admin', value: 'Click dreapta pe `KRSoptim.exe` → **Executați ca administrator**.', inline: false },
                 { name: '03 · Introdu cheia', value: 'Introdu cheia primită pe email sau de la admin în câmpul de activare.', inline: false },
                 { name: '04 · Selectează pachetul', value: 'Apasă pe butonul pachetului tău (BRONZ / SILVER / DIAMOND).', inline: false },
@@ -198,65 +233,85 @@ async function setupAllChannels() {
         embeds: [
             new EmbedBuilder()
                 .setColor(0xf59e0b)
+                .setAuthor({ name: 'KRSoptim — Pachete', iconURL: 'https://krsoptim.rf.gd/logo.png' })
                 .setTitle('🥉 BRONZ — 25 LEI')
-                .setDescription('**Starter Pack** · Curățare & Setări de bază')
+                .setDescription('```\nSTARTER PACK · Curățare & Setări de bază\n```\n**Licență permanentă HWID · O singură plată**')
                 .addFields(
-                    { name: 'Include:', value: '✓ Cache + Temp + Shader Cache curatat\n✓ FiveM Cache Cleaner\n✓ Windows Game Mode ON\n✓ HAGS ON\n✓ High Performance Power Plan\n✓ GameDVR OFF\n✓ Mouse Acceleration OFF', inline: false },
-                    { name: 'Valabilitate', value: '♾️ Permanent · HWID', inline: true },
-                    { name: 'Preț', value: '**25 LEI**', inline: true },
+                    { name: '✅ Include:', value: '```\n• Cache + Temp + Shader Cache curatat\n• FiveM Cache Cleaner\n• Windows Game Mode ON\n• HAGS ON (Hardware GPU Scheduling)\n• High Performance Power Plan\n• GameDVR + Xbox Bar OFF\n• Mouse Acceleration OFF\n```', inline: false },
                 )
-                .setFooter({ text: 'Cumpără în #ticket' }),
+                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setFooter({ text: '25 LEI · Permanent · Cumpără în #ticket' }),
             new EmbedBuilder()
                 .setColor(0x94a3b8)
                 .setTitle('🥈 SILVER — 50 LEI')
-                .setDescription('**Advanced Pack** · Debloat & Energie')
+                .setDescription('```\nADVANCED PACK · Debloat & Energie\n```\n**Licență permanentă HWID · O singură plată**')
                 .addFields(
-                    { name: 'Include:', value: '✓ Tot ce include BRONZ\n✓ Ultimate Performance Power Plan\n✓ Core Parking OFF\n✓ CPU Boost fără limite\n✓ Game Bar Recording OFF\n✓ Telemetrie OFF\n✓ RAM Cleanup', inline: false },
-                    { name: 'Valabilitate', value: '♾️ Permanent · HWID', inline: true },
-                    { name: 'Preț', value: '**50 LEI**', inline: true },
+                    { name: '✅ Include:', value: '```\n• Tot ce include BRONZ\n• Ultimate Performance Power Plan\n• Core Parking OFF (toate nucleele active)\n• CPU Boost fără limite\n• Game Bar Background Recording OFF\n• Telemetrie Windows OFF\n• RAM Standby Cache Cleanup\n```', inline: false },
                 )
-                .setFooter({ text: 'Cumpără în #ticket' }),
+                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setFooter({ text: '50 LEI · Permanent · Cumpără în #ticket' }),
             new EmbedBuilder()
                 .setColor(0x00aaff)
                 .setTitle('💎 DIAMOND — 100 LEI')
-                .setDescription('**Maximum Performance** · Game Booster Live')
+                .setDescription('```\n⭐ CEL MAI POPULAR · Maximum Performance\n```\n**Licență permanentă HWID · O singură plată**')
                 .addFields(
-                    { name: 'Include:', value: '✓ Tot ce include SILVER\n✓ GPU Priority 8 / Scheduling High\n✓ Power Throttling OFF\n✓ Game Booster Live\n✓ 0.5ms Timer Resolution\n✓ AUTO-detect 220+ jocuri\n✓ RAM cleanup la lansare joc\n✓ MPO Disable (optional)', inline: false },
-                    { name: 'Valabilitate', value: '♾️ Permanent · HWID', inline: true },
-                    { name: 'Preț', value: '**100 LEI**', inline: true },
+                    { name: '✅ Include:', value: '```\n• Tot ce include SILVER\n• GPU Priority 8 / Scheduling High\n• Power Throttling OFF\n• Game Booster Live (detectie auto joc)\n• Timer Resolution 0.5ms\n• HIGH priority la lansare joc\n• RAM cleanup automat\n• Auto-detect 220+ jocuri\n• MPO Disable (optional)\n```', inline: false },
                 )
-                .setFooter({ text: 'CEL MAI POPULAR · Cumpără în #ticket' }),
-        ]
+                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setFooter({ text: '100 LEI · Permanent · Cumpără în #ticket' }),
+        ],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('🛒 Cumpără Acum').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
+            new ButtonBuilder().setLabel('🌐 Vezi pe Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd/#pachete'),
+        )]
     });
 
     // ── LINKURI OFICIALE ──
     await sendIfEmpty(CH_LINKURI, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setTitle('🔗 Linkuri oficiale KRSoptim')
+            .setAuthor({ name: 'KRSoptim — Linkuri Oficiale', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle('🔗 Linkuri oficiale verificate')
+            .setDescription('```\n⚠️ Folosiți DOAR linkurile de mai jos. Ferit de scammeri!\n```')
             .addFields(
                 { name: '🌐 Site oficial', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: true },
                 { name: '⬇️ Download', value: '[Download KRSoptim](https://krsoptim-api.onrender.com/download)', inline: true },
                 { name: '💬 Discord', value: '[discord.gg/4n3AafX5XX](https://discord.gg/4n3AafX5XX)', inline: true },
-                { name: '📦 GitHub', value: '[github.com/dragosstefan226-cmd](https://github.com/dragosstefan226-cmd)', inline: true },
+                { name: '📦 GitHub API', value: '[github.com/dragosstefan226-cmd](https://github.com/dragosstefan226-cmd/krsoptim-api)', inline: true },
+                { name: '📧 Contact', value: 'Prin ticket pe Discord', inline: true },
+                { name: '🛡️ Verificat', value: '✅ 100% oficial', inline: true },
             )
-            .setFooter({ text: 'KRSoptim · Linkuri verificate' })]
+            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setFooter({ text: 'KRSoptim · Linkuri verificate și sigure' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/4n3AafX5XX'),
+        )]
     });
 
     // ── GUIDES ──
     await sendIfEmpty(CH_GUIDES, {
         embeds: [new EmbedBuilder()
             .setColor(0x7b2fff)
-            .setTitle('📚 Ghiduri & Tutoriale KRSoptim')
-            .setDescription('Colecție de ghiduri pentru a obține performanță maximă.')
+            .setAuthor({ name: 'KRSoptim — Ghiduri', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle('📚 Ghiduri & Tutoriale')
+            .setDescription('```\nColecție de ghiduri pentru performanță maximă\n```')
             .addFields(
-                { name: '🔑 Activare licență', value: 'Vezi <#' + CH_GHID + '> pentru ghidul complet pas cu pas.', inline: false },
-                { name: '🎮 Optimizare CS2', value: 'Recomandăm pachetul DIAMOND pentru CS2. GPU Priority 8 + HAGS = FPS maxim.', inline: false },
-                { name: '🎮 Optimizare FiveM/GTA V', value: 'FiveM Cache Cleaner inclus în BRONZ. Șterge cache-ul înainte de fiecare sesiune.', inline: false },
-                { name: '🔄 Revert optimizări', value: 'Deschide KRSoptim → tab Revert → apasă Revert All. Licența rămâne activă.', inline: false },
-                { name: '❓ Alte întrebări', value: 'Deschide ticket în <#' + TICKET_CHANNEL + '>.', inline: false },
+                { name: '🔑 Activare licență', value: '> Ghid complet în <#' + CH_GHID + '>', inline: false },
+                { name: '🎮 CS2 / Valorant', value: '> Recomandat pachetul **DIAMOND**\n> GPU Priority 8 + HAGS = FPS maxim garantat', inline: false },
+                { name: '🎮 FiveM / GTA V', value: '> FiveM Cache Cleaner inclus în **BRONZ**\n> Șterge cache-ul înainte de fiecare sesiune', inline: false },
+                { name: '🔄 Revert optimizări', value: '> KRSoptim → tab **Revert** → **Revert All**\n> Licența rămâne activă după revert', inline: false },
+                { name: '🛠️ Probleme tehnice', value: '> Deschide ticket în <#' + TICKET_CHANNEL + '>\n> Răspundem în maxim 30 minute', inline: false },
             )
-            .setFooter({ text: 'KRSoptim · Ghiduri actualizate' })]
+            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setFooter({ text: 'KRSoptim · Ghiduri actualizate constant' })
+            .setTimestamp()],
+        components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('🛠️ Deschide Ticket').setStyle(ButtonStyle.Primary).setCustomId('ticket_support'),
+            new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+        )]
     });
 
     // ── STATUS SUPORT ──
