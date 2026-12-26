@@ -151,7 +151,7 @@ async function setupAllChannels() {
                 '📋 <#' + CH_INFO + '> . 📦 <#' + CH_PACKS + '> . ⬇️ <#' + CH_DOWNLOAD + '> . 🎫 <#' + TICKET_CHANNEL + '>'
             )
             .setImage('https://krsoptim.rf.gd/logo.png')
-            .setFooter({ text: 'KRSoptim Performance Suite . v2.5.0 . krsoptim.rf.gd' })
+            .setFooter({ text: 'KRSoptim Performance Suite . v2.6.0 . krsoptim.rf.gd' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('⬇️ Download Gratuit').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
@@ -167,7 +167,7 @@ async function setupAllChannels() {
             .setAuthor({ name: 'KRSoptim — Informații', iconURL: 'https://krsoptim.rf.gd/logo.png' })
             .setTitle('ℹ️ Ce este KRSoptim?')
             .setDescription(
-                '```\n⚡ PERFORMANCE SUITE . GAMING EDITION . v2.5.0\n```\n' +
+                '```\n⚡ PERFORMANCE SUITE . GAMING EDITION . v2.6.0\n```\n' +
                 'KRSoptim aplică **50+ tweaks** testate în registry, kernel și drivere pentru performanță maximă în orice joc.\n'
             )
             .addFields(
@@ -196,7 +196,7 @@ async function setupAllChannels() {
             .setDescription(
                 '```\n🪟 Windows 10/11  .  ⚙️ 64-bit  .  🛡️ Admin Required\n```\n' +
                 'Descarcă gratuit și testează. Pachetele premium se activează după cumpărare.\n\n' +
-                '**📦 Versiune:** `v2.5.0`\n' +
+                '**📦 Versiune:** `v2.6.0`\n' +
                 '**✅ Status:** Fără viruși . Fără malware\n' +
                 '**🔗 Link:** [krsoptim-api.onrender.com/download](https://krsoptim-api.onrender.com/download)'
             )
@@ -499,7 +499,7 @@ async function setupAllChannels() {
             .setDescription(
                 '```\nAi gasit o eroare in aplicatie? Raporteaza-o!\n```\n' +
                 '**Format raport:**\n' +
-                '```\nTip eroare: ...\nCand apare: ...\nPasii pentru reproducere: ...\nScreenshot: (ataseaza)\nVersiune aplicatie: v2.5.0\nWindows: 10/11\n```\n' +
+                '```\nTip eroare: ...\nCand apare: ...\nPasii pentru reproducere: ...\nScreenshot: (ataseaza)\nVersiune aplicatie: v2.6.0\nWindows: 10/11\n```\n' +
                 '**Multumim pentru ajutor! Fiecare raport ne ajuta sa imbunatatim aplicatia.**'
             )
             .setThumbnail('https://krsoptim.rf.gd/logo.png')
@@ -518,16 +518,16 @@ async function setupAllChannels() {
             .setTitle('🔄 Update-uri KRSoptim')
             .setDescription('```\nUltimele versiuni si noutati\n```')
             .addFields(
-                { name: '📦 Versiune curenta', value: '`v2.5.0`', inline: true },
+                { name: '📦 Versiune curenta', value: '`v2.6.0`', inline: true },
                 { name: '📅 Data', value: 'Decembrie 2026', inline: true },
-                { name: '✨ Noutati v2.5.0', value: '```\n+ Game Booster Live\n+ 220+ jocuri detectate\n+ FiveM Cache Cleaner\n+ Timer Resolution 0.5ms\n+ Game Bar Recording OFF\n+ RAM Cleanup automat\n```', inline: false },
+                { name: '✨ Noutati v2.6.0', value: '```\n+ Game Booster Live\n+ 220+ jocuri detectate\n+ FiveM Cache Cleaner\n+ Timer Resolution 0.5ms\n+ Game Bar Recording OFF\n+ RAM Cleanup automat\n```', inline: false },
                 { name: '⬇️ Download', value: '[Descarca ultima versiune](https://krsoptim-api.onrender.com/download)', inline: false },
             )
             .setThumbnail('https://krsoptim.rf.gd/logo.png')
             .setFooter({ text: 'KRSoptim · Update-urile apar aici' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
-            new ButtonBuilder().setLabel('⬇️ Download v2.5.0').setStyle(ButtonStyle.Success).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setLabel('⬇️ Download v2.6.0').setStyle(ButtonStyle.Success).setURL('https://krsoptim-api.onrender.com/download'),
         )]
     });
 
@@ -750,7 +750,7 @@ async function buildTicketPanel() {
             '💎 **DIAMOND** — 100 LEI . Game Booster Live'
         )
         .setThumbnail('https://krsoptim.rf.gd/logo.png')
-        .setFooter({ text: 'KRSoptim Performance Suite . v2.5.0' })
+        .setFooter({ text: 'KRSoptim Performance Suite . v2.6.0' })
         .setTimestamp();
 
     const row = new ActionRowBuilder().addComponents(
@@ -916,7 +916,7 @@ client.on('interactionCreate', async interaction => {
                     .addFields(
                         { name: '⭐ Rating mediu', value: `${data.average}/5`, inline: true },
                         { name: '📝 Recenzii', value: `${data.total}`, inline: true },
-                        { name: '🚀 Versiune', value: ver.version || '2.5.0', inline: true },
+                        { name: '🚀 Versiune', value: ver.version || '2.6.0', inline: true },
                         { name: '🥉 Bronz', value: `${data.by_package?.BRONZ || 0}`, inline: true },
                         { name: '🥈 Silver', value: `${data.by_package?.SILVER || 0}`, inline: true },
                         { name: '💎 Diamond', value: `${data.by_package?.DIAMOND || 0}`, inline: true },
