@@ -98,8 +98,10 @@ const commands = [
         .addStringOption(o => o.setName('cheie').setDescription('Cheia de resetat').setRequired(true)),
 
     new SlashCommandBuilder()
-        .setName('panel')
-        .setDescription('[ADMIN] Trimite panoul de tickete în canal'),
+        .setName('update')
+        .setDescription('[ADMIN] Anunta o versiune noua')
+        .addStringOption(o => o.setName('versiune').setDescription('Ex: v2.6.0').setRequired(true))
+        .addStringOption(o => o.setName('noutati').setDescription('Ce e nou in aceasta versiune').setRequired(true)),
 ].map(c => c.toJSON());
 
 // Înregistrare comenzi
@@ -281,8 +283,6 @@ async function setupAllChannels() {
                 { name: '🌐 Site oficial', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: true },
                 { name: '⬇️ Download', value: '[Download KRSoptim](https://krsoptim-api.onrender.com/download)', inline: true },
                 { name: '💬 Discord', value: '[discord.gg/4n3AafX5XX](https://discord.gg/4n3AafX5XX)', inline: true },
-                { name: '📦 GitHub API', value: '[github.com/dragosstefan226-cmd](https://github.com/dragosstefan226-cmd/krsoptim-api)', inline: true },
-                { name: '📧 Contact', value: 'Prin ticket pe Discord', inline: true },
                 { name: '🛡️ Verificat', value: '✅ 100% oficial', inline: true },
             )
             .setThumbnail('https://krsoptim.rf.gd/logo.png')
@@ -561,8 +561,6 @@ async function setupAllChannels() {
             .addFields(
                 { name: '🌐 Admin Panel', value: '[krsoptim.rf.gd/admin.html](https://krsoptim.rf.gd/admin.html)', inline: false },
                 { name: '🔑 API Server', value: '[krsoptim-api.onrender.com](https://krsoptim-api.onrender.com)', inline: false },
-                { name: '📦 GitHub API', value: '[github.com/dragosstefan226-cmd/krsoptim-api](https://github.com/dragosstefan226-cmd/krsoptim-api)', inline: false },
-                { name: '📦 GitHub Bot', value: '[github.com/dragosstefan226-cmd/krsoptim-bot](https://github.com/dragosstefan226-cmd/krsoptim-bot)', inline: false },
                 { name: '⚙️ Comenzi admin bot', value: '`/give @user tier` — Genereaza cheie\n`/resetpc cheie` — Reseteaza HWID\n`/panel` — Retrimite panoul ticket', inline: false },
             )
             .setThumbnail('https://krsoptim.rf.gd/logo.png')
@@ -618,7 +616,45 @@ async function setupAllChannels() {
     console.log('[Bot] Toate canalele configurate.');
 }
 
-// ── Update status la fiecare 5 minute ──
+// ── Auto-check versiune noua la fiecare ora ──
+let _lastKnownVersion = null;
+async function checkForNewVersion() {
+    try {
+        const { data } = await axios.get(`${API_URL}/api/version`).catch(() => ({ data: null }));
+        if (!data?.version) return;
+        const ver = data.version;
+        if (_lastKnownVersion === null) { _lastKnownVersion = ver; return; }
+        if (ver === _lastKnownVersion) return;
+        // Versiune noua detectata!
+        _lastKnownVersion = ver;
+        const ch = await client.channels.fetch(CH_UPDATES).catch(() => null);
+        if (!ch) return;
+        const embed = new EmbedBuilder()
+            .setColor(0x00aaff)
+            .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setTitle(`🚀 KRSoptim ${ver} este disponibil!`)
+            .setDescription(
+                '```\n⬇️ VERSIUNE NOUA DISPONIBILA — UPDATEAZA ACUM!\n```\n' +
+                `**Noutati:**\n${data.changelog || 'Vezi site-ul pentru detalii.'}`
+            )
+            .addFields(
+                { name: '📦 Versiune', value: `\`${ver}\``, inline: true },
+                { name: '⬇️ Download', value: '[Descarca acum](https://krsoptim-api.onrender.com/download)', inline: true },
+            )
+            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setFooter({ text: 'KRSoptim · Apasa butonul dupa ce ai instalat!' })
+            .setTimestamp();
+        const row = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
+            new ButtonBuilder().setCustomId(`installed_${ver}`).setLabel('✅ Am instalat!').setStyle(ButtonStyle.Success),
+        );
+        await ch.send({ content: '@everyone', embeds: [embed], components: [row] });
+        console.log(`[Bot] Versiune noua postata: ${ver}`);
+    } catch(e) {
+        console.error('[Bot] Eroare check versiune:', e.message);
+    }
+}
+setInterval(checkForNewVersion, 60 * 60 * 1000); // la fiecare ora
 setInterval(async () => {
     try {
         const ch = await client.channels.fetch(CH_STATUS).catch(() => null);
@@ -1013,6 +1049,15 @@ async function handleButton(interaction) {
     if (customId === 'ticket_close') {
         await interaction.reply({ content: '🔒 Ticket închis. Canalul se șterge în 5 secunde...', ephemeral: false });
         setTimeout(() => interaction.channel.delete().catch(() => {}), 5000);
+    }
+
+    // ── Buton "Am instalat" versiune noua ──
+    if (customId.startsWith('installed_')) {
+        const ver = customId.replace('installed_', '');
+        await interaction.reply({ 
+            content: `✅ **${interaction.user.username}** a instalat **KRSoptim ${ver}**! 🎉`, 
+            ephemeral: false 
+        });
     }
 }
 
