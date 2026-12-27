@@ -136,7 +136,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_WELCOME, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim Performance Suite', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim Performance Suite', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('👋 Bun venit pe serverul KRSoptim!')
             .setDescription(
                 '```\n⚡ FPS MAXIM . INPUT LAG ZERO . WINDOWS OPTIMIZAT\n```\n' +
@@ -148,12 +148,12 @@ async function setupAllChannels() {
                 '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
                 '📋 <#' + CH_INFO + '> . 📦 <#' + CH_PACKS + '> . ⬇️ <#' + CH_DOWNLOAD + '> . 🎫 <#' + TICKET_CHANNEL + '>'
             )
-            .setImage('https://krsoptim.rf.gd/logo.png')
-            .setFooter({ text: 'KRSoptim Performance Suite . v2.6.0 . krsoptim.rf.gd' })
+            .setImage('https://krsoptim.com/logo.png')
+            .setFooter({ text: 'KRSoptim Performance Suite . v2.6.0 . krsoptim.com' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('⬇️ Download Gratuit').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
-            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.com'),
             new ButtonBuilder().setLabel('🎫 Cumpără Pachet').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
         )]
     });
@@ -162,7 +162,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_INFO, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Informații', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Informații', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('ℹ️ Ce este KRSoptim?')
             .setDescription(
                 '```\n⚡ PERFORMANCE SUITE . GAMING EDITION . v2.6.0\n```\n' +
@@ -175,13 +175,13 @@ async function setupAllChannels() {
                 { name: '🎮 Compatibil', value: '✅ CS2 . Valorant . GTA V\n✅ FiveM . Fortnite . Apex\n✅ 220+ jocuri total', inline: true },
                 { name: '📊 Comunitate', value: '**500+** utilizatori activi . Rating **4.9★** . **50+** optimizări testate', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim . Făcut cu ❤️ pentru gameri din România' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
-            new ButtonBuilder().setLabel('🌐 Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
-            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/4n3AafX5XX'),
+            new ButtonBuilder().setLabel('🌐 Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.com'),
+            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/krsoptim'),
         )]
     });
 
@@ -189,7 +189,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_DOWNLOAD, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Download', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Download', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('⬇️ Descarcă KRSoptim Gratuit')
             .setDescription(
                 '```\n🪟 Windows 10/11  .  ⚙️ 64-bit  .  🛡️ Admin Required\n```\n' +
@@ -198,12 +198,12 @@ async function setupAllChannels() {
                 '**✅ Status:** Fără viruși . Fără malware\n' +
                 '**🔗 Link:** [krsoptim-api.onrender.com/download](https://krsoptim-api.onrender.com/download)'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim . Download gratuit . Un singur EXE, fără dependențe' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('⬇️ Download Acum').setStyle(ButtonStyle.Success).setURL('https://krsoptim-api.onrender.com/download'),
-            new ButtonBuilder().setLabel('📖 Ghid Activare').setStyle(ButtonStyle.Secondary).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('📖 Ghid Activare').setStyle(ButtonStyle.Secondary).setURL('https://krsoptim.com'),
             new ButtonBuilder().setLabel('🎫 Cumpără Pachet').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
         )]
     });
@@ -212,7 +212,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_GHID, {
         embeds: [new EmbedBuilder()
             .setColor(0x00cc88)
-            .setAuthor({ name: 'KRSoptim — Ghid Activare', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Ghid Activare', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('📖 Cum activezi KRSoptim?')
             .setDescription('```\n3 pași simpli . Sub 2 minute . Fără cunoștințe tehnice\n```')
             .addFields(
@@ -222,7 +222,7 @@ async function setupAllChannels() {
                 { name: '**04 . Aplică & Restart**', value: '> Apasă **Apply** -> Așteaptă ~30 secunde\n> Dă restart la PC și simți diferența! 🚀', inline: false },
                 { name: '⚠️ Probleme?', value: '> Deschide un ticket în <#' + TICKET_CHANNEL + '>\n> Răspundem în maxim 30 minute', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim . Suport disponibil 24/7' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -237,13 +237,13 @@ async function setupAllChannels() {
         embeds: [
             new EmbedBuilder()
                 .setColor(0xf59e0b)
-                .setAuthor({ name: 'KRSoptim — Pachete', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+                .setAuthor({ name: 'KRSoptim — Pachete', iconURL: 'https://krsoptim.com/logo.png' })
                 .setTitle('🥉 BRONZ — 25 LEI')
                 .setDescription('```\nSTARTER PACK . Curățare & Setări de bază\n```\n**Licență permanentă HWID . O singură plată**')
                 .addFields(
                     { name: '✅ Include:', value: '```\n• Cache + Temp + Shader Cache curatat\n• FiveM Cache Cleaner\n• Windows Game Mode ON\n• HAGS ON (Hardware GPU Scheduling)\n• High Performance Power Plan\n• GameDVR + Xbox Bar OFF\n• Mouse Acceleration OFF\n```', inline: false },
                 )
-                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setThumbnail('https://krsoptim.com/logo.png')
                 .setFooter({ text: '25 LEI . Permanent . Cumpără în #ticket' }),
             new EmbedBuilder()
                 .setColor(0x94a3b8)
@@ -252,7 +252,7 @@ async function setupAllChannels() {
                 .addFields(
                     { name: '✅ Include:', value: '```\n• Tot ce include BRONZ\n• Ultimate Performance Power Plan\n• Core Parking OFF (toate nucleele active)\n• CPU Boost fără limite\n• Game Bar Background Recording OFF\n• Telemetrie Windows OFF\n• RAM Standby Cache Cleanup\n```', inline: false },
                 )
-                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setThumbnail('https://krsoptim.com/logo.png')
                 .setFooter({ text: '50 LEI . Permanent . Cumpără în #ticket' }),
             new EmbedBuilder()
                 .setColor(0x00aaff)
@@ -261,12 +261,12 @@ async function setupAllChannels() {
                 .addFields(
                     { name: '✅ Include:', value: '```\n• Tot ce include SILVER\n• GPU Priority 8 / Scheduling High\n• Power Throttling OFF\n• Game Booster Live (detectie auto joc)\n• Timer Resolution 0.5ms\n• HIGH priority la lansare joc\n• RAM cleanup automat\n• Auto-detect 220+ jocuri\n• MPO Disable (optional)\n```', inline: false },
                 )
-                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setThumbnail('https://krsoptim.com/logo.png')
                 .setFooter({ text: '100 LEI . Permanent . Cumpără în #ticket' }),
         ],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('🛒 Cumpără Acum').setStyle(ButtonStyle.Primary).setCustomId('ticket_buy'),
-            new ButtonBuilder().setLabel('🌐 Vezi pe Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd/#pachete'),
+            new ButtonBuilder().setLabel('🌐 Vezi pe Site').setStyle(ButtonStyle.Link).setURL('https://krsoptim.com/#pachete'),
         )]
     });
 
@@ -274,22 +274,22 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_LINKURI, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Linkuri Oficiale', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Linkuri Oficiale', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🔗 Linkuri oficiale verificate')
             .setDescription('```\n⚠️ Folosiți DOAR linkurile de mai jos. Ferit de scammeri!\n```')
             .addFields(
-                { name: '🌐 Site oficial', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: true },
+                { name: '🌐 Site oficial', value: '[krsoptim.com](https://krsoptim.com)', inline: true },
                 { name: '⬇️ Download', value: '[Download KRSoptim](https://krsoptim-api.onrender.com/download)', inline: true },
-                { name: '💬 Discord', value: '[discord.gg/4n3AafX5XX](https://discord.gg/4n3AafX5XX)', inline: true },
+                { name: '💬 Discord', value: '[discord.gg/krsoptim](https://discord.gg/krsoptim)', inline: true },
                 { name: '🛡️ Verificat', value: '✅ 100% oficial', inline: true },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim . Linkuri verificate și sigure' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
-            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.com'),
             new ButtonBuilder().setLabel('⬇️ Download').setStyle(ButtonStyle.Link).setURL('https://krsoptim-api.onrender.com/download'),
-            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/4n3AafX5XX'),
+            new ButtonBuilder().setLabel('💬 Discord').setStyle(ButtonStyle.Link).setURL('https://discord.gg/krsoptim'),
         )]
     });
 
@@ -297,7 +297,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_GUIDES, {
         embeds: [new EmbedBuilder()
             .setColor(0x7b2fff)
-            .setAuthor({ name: 'KRSoptim — Ghiduri', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Ghiduri', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('📚 Ghiduri & Tutoriale')
             .setDescription('```\nColecție de ghiduri pentru performanță maximă\n```')
             .addFields(
@@ -307,7 +307,7 @@ async function setupAllChannels() {
                 { name: '🔄 Revert optimizări', value: '> KRSoptim -> tab **Revert** -> **Revert All**\n> Licența rămâne activă după revert', inline: false },
                 { name: '🛠️ Probleme tehnice', value: '> Deschide ticket în <#' + TICKET_CHANNEL + '>\n> Răspundem în maxim 30 minute', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim . Ghiduri actualizate constant' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -320,7 +320,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_PREZENTARI, {
         embeds: [new EmbedBuilder()
             .setColor(0x7b2fff)
-            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('👋 Prezintă-te comunității!')
             .setDescription(
                 '```\nBun venit in comunitatea KRSoptim!\n```\n' +
@@ -331,7 +331,7 @@ async function setupAllChannels() {
                 '**🏆 FPS înainte/după** — Cu cât ai crescut?\n\n' +
                 '*Scrie mai jos prezentarea ta!*'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Community' })
             .setTimestamp()]
     });
@@ -340,7 +340,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_SETUP, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🖥️ Setup-uri PC')
             .setDescription(
                 '```\nArata-ne setup-ul tau!\n```\n' +
@@ -348,7 +348,7 @@ async function setupAllChannels() {
                 '**Format recomandat:**\n' +
                 '```\nCPU: ...\nGPU: ...\nRAM: ...\nSSD/HDD: ...\nMonitor: ...\nFPS in jocul favorit: ...\n```'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Community · Setup-uri verificate' })
             .setTimestamp()]
     });
@@ -357,7 +357,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_AJUTOR, {
         embeds: [new EmbedBuilder()
             .setColor(0x00cc88)
-            .setAuthor({ name: 'KRSoptim — Ajutor PC', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Ajutor PC', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🛠️ Ajutor PC General')
             .setDescription(
                 '```\nAi o problema cu PC-ul? Te ajutam!\n```\n' +
@@ -368,7 +368,7 @@ async function setupAllChannels() {
                 '> Ce ai incercat deja\n\n' +
                 '**Probleme urgente?** Deschide ticket in <#' + TICKET_CHANNEL + '>'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Support · Raspundem rapid' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -380,7 +380,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_WIN, {
         embeds: [new EmbedBuilder()
             .setColor(0x0078d4)
-            .setAuthor({ name: 'KRSoptim — Probleme Windows', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Probleme Windows', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🪟 Probleme Windows')
             .setDescription(
                 '```\nProbleme cu sistemul de operare? Suntem aici!\n```\n' +
@@ -392,7 +392,7 @@ async function setupAllChannels() {
                 '> Erori de sistem\n\n' +
                 '**Posteaza problema ta cu un screenshot al erorii.**'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Support · Windows 10/11' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -404,7 +404,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_GAMING, {
         embeds: [new EmbedBuilder()
             .setColor(0xff6644)
-            .setAuthor({ name: 'KRSoptim — Probleme Gaming', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Probleme Gaming', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🎮 Probleme Gaming')
             .setDescription(
                 '```\nFPS mic? Stuttering? Lag? Te ajutam!\n```\n' +
@@ -416,7 +416,7 @@ async function setupAllChannels() {
                 '> Anti-cheat errors\n\n' +
                 '**Specificatiile + jocul afectat sunt obligatorii in mesaj.**'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Gaming Support' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -429,7 +429,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_HW, {
         embeds: [new EmbedBuilder()
             .setColor(0xf59e0b)
-            .setAuthor({ name: 'KRSoptim — Hardware Help', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Hardware Help', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('⚙️ Hardware Help')
             .setDescription(
                 '```\nIntrebari despre componente hardware\n```\n' +
@@ -441,7 +441,7 @@ async function setupAllChannels() {
                 '> Alimentatoare si cabluri\n\n' +
                 '**Comunitatea te ajuta gratuit!**'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Community · Hardware Experts' })
             .setTimestamp()]
     });
@@ -450,7 +450,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_INTREBARI, {
         embeds: [new EmbedBuilder()
             .setColor(0x44ddff)
-            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('❓ Intrebari PC')
             .setDescription(
                 '```\nOrice intrebare despre PC este binevenita!\n```\n' +
@@ -460,7 +460,7 @@ async function setupAllChannels() {
                 '> Fii specific in intrebare\n' +
                 '> Verifica mai intai <#' + CH_FAQ + '>'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Community' })
             .setTimestamp()]
     });
@@ -469,7 +469,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_FAQ, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Intrebari Frecvente', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Intrebari Frecvente', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('📋 Intrebari Frecvente')
             .addFields(
                 { name: '❓ Cat dureaza activarea dupa plata?', value: '> Maximum 30 minute. De obicei in cateva minute dupa contactare pe Discord.', inline: false },
@@ -479,12 +479,12 @@ async function setupAllChannels() {
                 { name: '❓ Cum platesc?', value: '> Transfer bancar sau Revolut. Deschide ticket pentru detalii.', inline: false },
                 { name: '❓ Merge pe orice PC?', value: '> Da, Windows 10/11 64-bit cu drepturi Administrator.', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Alte intrebari? Deschide ticket!' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
             new ButtonBuilder().setLabel('🎫 Deschide Ticket').setStyle(ButtonStyle.Primary).setCustomId('ticket_support'),
-            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.rf.gd'),
+            new ButtonBuilder().setLabel('🌐 Site Oficial').setStyle(ButtonStyle.Link).setURL('https://krsoptim.com'),
         )]
     });
 
@@ -492,7 +492,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_RAPORTARE, {
         embeds: [new EmbedBuilder()
             .setColor(0xff4455)
-            .setAuthor({ name: 'KRSoptim — Raportare Erori', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Raportare Erori', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🐛 Raportare Erori')
             .setDescription(
                 '```\nAi gasit o eroare in aplicatie? Raporteaza-o!\n```\n' +
@@ -500,7 +500,7 @@ async function setupAllChannels() {
                 '```\nTip eroare: ...\nCand apare: ...\nPasii pentru reproducere: ...\nScreenshot: (ataseaza)\nVersiune aplicatie: v2.6.0\nWindows: 10/11\n```\n' +
                 '**Multumim pentru ajutor! Fiecare raport ne ajuta sa imbunatatim aplicatia.**'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Bug reports' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -512,7 +512,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_UPDATES, {
         embeds: [new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Update-uri', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Update-uri', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🔄 Update-uri KRSoptim')
             .setDescription('```\nUltimele versiuni si noutati\n```')
             .addFields(
@@ -521,7 +521,7 @@ async function setupAllChannels() {
                 { name: '✨ Noutati v2.6.0', value: '```\n+ Game Booster Live\n+ 220+ jocuri detectate\n+ FiveM Cache Cleaner\n+ Timer Resolution 0.5ms\n+ Game Bar Recording OFF\n+ RAM Cleanup automat\n```', inline: false },
                 { name: '⬇️ Download', value: '[Descarca ultima versiune](https://krsoptim-api.onrender.com/download)', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Update-urile apar aici' })
             .setTimestamp()],
         components: [new ActionRowBuilder().addComponents(
@@ -533,7 +533,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_FEEDBACK, {
         embeds: [new EmbedBuilder()
             .setColor(0x7b2fff)
-            .setAuthor({ name: 'KRSoptim — Feedback', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Feedback', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('💬 Feedback Aplicatie')
             .setDescription(
                 '```\nParerea ta conteaza! Ajuta-ne sa ne imbunatatim.\n```\n' +
@@ -544,7 +544,7 @@ async function setupAllChannels() {
                 '> Experiente cu aplicatia\n\n' +
                 '**Cel mai bun feedback primeste acces gratuit la update-uri!**'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Multumim pentru feedback!' })
             .setTimestamp()]
     });
@@ -553,15 +553,15 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_STAFF_INFO, {
         embeds: [new EmbedBuilder()
             .setColor(0xff4455)
-            .setAuthor({ name: 'KRSoptim — Staff Room', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Staff Room', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('🔒 Staff Room — Informatii Interne')
             .setDescription('```\nAcest canal este doar pentru staff KRSoptim\n```')
             .addFields(
-                { name: '🌐 Admin Panel', value: '[krsoptim.rf.gd/admin.html](https://krsoptim.rf.gd/admin.html)', inline: false },
+                { name: '🌐 Admin Panel', value: '[krsoptim.com/admin.html](https://krsoptim.com/admin.html)', inline: false },
                 { name: '🔑 API Server', value: '[krsoptim-api.onrender.com](https://krsoptim-api.onrender.com)', inline: false },
                 { name: '⚙️ Comenzi admin bot', value: '`/give @user tier` — Genereaza cheie\n`/resetpc cheie` — Reseteaza HWID\n`/panel` — Retrimite panoul ticket', inline: false },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Staff · Confidential' })
             .setTimestamp()]
     });
@@ -570,7 +570,7 @@ async function setupAllChannels() {
     await sendIfEmpty(CH_CHAT, {
         embeds: [new EmbedBuilder()
             .setColor(0x00cc88)
-            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim Community', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle('💬 Chat General')
             .setDescription(
                 '```\nBun venit in chat-ul comunitatii KRSoptim!\n```\n' +
@@ -584,7 +584,7 @@ async function setupAllChannels() {
                 '> `/mykey` — Afiseaza cheia ta\n' +
                 '> `/stats` — Statistici KRSoptim'
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim Community · Distreaza-te!' })
             .setTimestamp()]
     });
@@ -602,7 +602,7 @@ async function setupAllChannels() {
                     { name: '🌐 API Server', value: online ? '✅ Online' : '❌ Offline', inline: true },
                     { name: '💾 MongoDB', value: online ? '✅ Conectat' : '❌ Deconectat', inline: true },
                     { name: '🤖 Discord Bot', value: '✅ Online', inline: true },
-                    { name: '🌍 Site', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: true },
+                    { name: '🌍 Site', value: '[krsoptim.com](https://krsoptim.com)', inline: true },
                 )
                 .setFooter({ text: `Ultima verificare` })
                 .setTimestamp();
@@ -629,7 +629,7 @@ async function checkForNewVersion() {
         if (!ch) return;
         const embed = new EmbedBuilder()
             .setColor(0x00aaff)
-            .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+            .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.com/logo.png' })
             .setTitle(`🚀 KRSoptim ${ver} este disponibil!`)
             .setDescription(
                 '```\n⬇️ VERSIUNE NOUA DISPONIBILA — UPDATEAZA ACUM!\n```\n' +
@@ -639,7 +639,7 @@ async function checkForNewVersion() {
                 { name: '📦 Versiune', value: `\`${ver}\``, inline: true },
                 { name: '⬇️ Download', value: '[Descarca acum](https://krsoptim-api.onrender.com/download)', inline: true },
             )
-            .setThumbnail('https://krsoptim.rf.gd/logo.png')
+            .setThumbnail('https://krsoptim.com/logo.png')
             .setFooter({ text: 'KRSoptim · Apasa butonul dupa ce ai instalat!' })
             .setTimestamp();
         const row = new ActionRowBuilder().addComponents(
@@ -669,7 +669,7 @@ setInterval(async () => {
                 { name: '🌐 API Server', value: online ? '✅ Online' : '❌ Offline', inline: true },
                 { name: '💾 MongoDB', value: online ? '✅ Conectat' : '❌ Deconectat', inline: true },
                 { name: '🤖 Discord Bot', value: '✅ Online', inline: true },
-                { name: '🌍 Site', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)', inline: true },
+                { name: '🌍 Site', value: '[krsoptim.com](https://krsoptim.com)', inline: true },
             )
             .setFooter({ text: 'Ultima verificare' })
             .setTimestamp();
@@ -747,7 +747,7 @@ async function buildTicketPanel() {
             '🥈 **SILVER** — 50 LEI . Debloat + Energie\n' +
             '💎 **DIAMOND** — 100 LEI . Game Booster Live'
         )
-        .setThumbnail('https://krsoptim.rf.gd/logo.png')
+        .setThumbnail('https://krsoptim.com/logo.png')
         .setFooter({ text: 'KRSoptim Performance Suite . v2.6.0' })
         .setTimestamp();
 
@@ -954,7 +954,7 @@ client.on('interactionCreate', async interaction => {
                             { name: '📦 Pachet', value: tier, inline: true },
                             { name: '♾ Valabilitate', value: 'Permanent', inline: true },
                         )
-                        .addFields({ name: '📥 Download', value: '[krsoptim.rf.gd](https://krsoptim.rf.gd)' })
+                        .addFields({ name: '📥 Download', value: '[krsoptim.com](https://krsoptim.com)' })
                         .setFooter({ text: 'Nu partaja cheia cu nimeni!' })
                 ]});
             } catch(_) {}
@@ -1008,7 +1008,7 @@ client.on('interactionCreate', async interaction => {
             if (!ch) return interaction.editReply({ content: '❌ Canal update negăsit.' });
             const embed = new EmbedBuilder()
                 .setColor(0x00aaff)
-                .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.rf.gd/logo.png' })
+                .setAuthor({ name: 'KRSoptim — Update Nou!', iconURL: 'https://krsoptim.com/logo.png' })
                 .setTitle(`🚀 KRSoptim ${ver} este disponibil!`)
                 .setDescription(
                     '```\n⬇️ VERSIUNE NOUA DISPONIBILA — UPDATEAZA ACUM!\n```\n' +
@@ -1018,7 +1018,7 @@ client.on('interactionCreate', async interaction => {
                     { name: '📦 Versiune', value: `\`${ver}\``, inline: true },
                     { name: '⬇️ Download', value: '[Descarca acum](https://krsoptim-api.onrender.com/download)', inline: true },
                 )
-                .setThumbnail('https://krsoptim.rf.gd/logo.png')
+                .setThumbnail('https://krsoptim.com/logo.png')
                 .setFooter({ text: 'KRSoptim · Apasa butonul dupa ce ai instalat!' })
                 .setTimestamp();
             const row = new ActionRowBuilder().addComponents(
